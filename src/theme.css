@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Libre Franklin", -apple-system, system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 42px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+/* Northstar palette: midnight navy ink on cool paper, muted forest as the
+   working accent, sage and natural brown kept for categories and warmth.
+   The theme preference stamps data-theme on the app wrapper; "system"
+   follows the device. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f4f1;
+  --surface: #fdfdfb;
+  --surface-2: #eceee9;
+  --text: #16233c;
+  --dim: #68707c;
+  --faint: #9aa0a8;
+  --border: #dcdfd8;
+  --accent: #37594a;
+  --on-accent: #f4f6f2;
+  --navy: #16233c;
+  --cat-navy: #2c4470;
+  --cat-forest: #37594a;
+  --cat-sage: #7e9478;
+  --cat-brown: #8a6a4b;
+  --cat-gray: #767c85;
+  --warn: #96603a;
+  --radius: 14px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1828;
+  --surface: #162238;
+  --surface-2: #1c2b45;
+  --text: #e9ebe4;
+  --dim: #a2abbc;
+  --faint: #6e7a90;
+  --border: #27354f;
+  --accent: #a3b29c;
+  --on-accent: #14213a;
+  --navy: #0b1220;
+  --cat-navy: #8ba3cf;
+  --cat-forest: #7fa892;
+  --cat-sage: #a3b29c;
+  --cat-brown: #c39a6e;
+  --cat-gray: #9aa1ab;
+  --warn: #d09a68;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] {
+    color-scheme: dark;
+    --bg: #0f1828;
+    --surface: #162238;
+    --surface-2: #1c2b45;
+    --text: #e9ebe4;
+    --dim: #a2abbc;
+    --faint: #6e7a90;
+    --border: #27354f;
+    --accent: #a3b29c;
+    --on-accent: #14213a;
+    --navy: #0b1220;
+    --cat-navy: #8ba3cf;
+    --cat-forest: #7fa892;
+    --cat-sage: #a3b29c;
+    --cat-brown: #c39a6e;
+    --cat-gray: #9aa1ab;
+    --warn: #d09a68;
+  }
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+  input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sheet-in { animation: sheet-in 180ms ease-out; }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in { animation: fade-in 160ms ease-out; }
+
+/* iPhone safe areas (notch / home indicator) for the installed PWA. */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+.pt-safe { padding-top: env(safe-area-inset-top); }
